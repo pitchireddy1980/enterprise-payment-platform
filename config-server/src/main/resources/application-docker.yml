@@ -1,0 +1,7 @@
+eureka:
+  instance:
+    hostname: config-server
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_USERNAME:admin}:${EUREKA_PASSWORD:admin123}@service-registry:8761/eureka/

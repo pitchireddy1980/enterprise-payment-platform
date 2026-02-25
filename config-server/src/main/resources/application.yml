@@ -1,0 +1,66 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/config
+        git:
+          uri: ${CONFIG_GIT_URI:https://github.com/your-org/config-repo.git}
+          default-label: main
+          clone-on-start: true
+          timeout: 10
+          refresh-rate: 60
+        health:
+          repositories:
+            payment-service:
+              label: main
+              name: payment-service
+              profiles: dev,prod
+  security:
+    user:
+      name: ${CONFIG_USERNAME:configuser}
+      password: ${CONFIG_PASSWORD:configpass123}
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_USERNAME:admin}:${EUREKA_PASSWORD:admin123}@localhost:8761/eureka/
+    registry-fetch-interval-seconds: 30
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,env,configprops,refresh
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.config: DEBUG
+    com.enterprise.payment: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Encryption key for sensitive properties
+encrypt:
+  key: ${ENCRYPT_KEY:changeme-this-is-not-secure}

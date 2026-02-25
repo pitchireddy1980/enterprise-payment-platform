@@ -1,0 +1,37 @@
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Build
+target/
+build/
+out/
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# Node (if frontend exists)
+node_modules/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Test reports
+surefire-reports/
+
+# Coverage
+coverage/

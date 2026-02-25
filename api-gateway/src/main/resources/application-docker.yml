@@ -1,0 +1,15 @@
+spring:
+  cloud:
+    config:
+      uri: http://config-server:8888
+  data:
+    redis:
+      host: redis
+
+eureka:
+  instance:
+    hostname: api-gateway
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_USERNAME:admin}:${EUREKA_PASSWORD:admin123}@service-registry:8761/eureka/
